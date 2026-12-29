@@ -6,7 +6,7 @@ LUMO is a pastel, responsive programming learning platform built with Next.js, R
 
 ## Current release status
 
-The first real-account pilot is for adults aged 18 or over. The Firebase staging project is `lumo-staging-1bb80`; Google and email-link providers and the local testing domains are configured. Per-user database rules and the account flow have passed local emulator tests. Live provider sign-in, hosted verification, production data configuration and operational launch gates still need completion. A configured provider is not a verified end-to-end launch.
+[LUMO on Render](https://lumo-learn-in.onrender.com/) uses production Firebase for an adult pilot (18+). The public site is live. Verify both sign-in journeys and the latest GitHub checks before inviting learners. The December owner handover supersedes the October staging status.
 
 Read the [owner and launch guide](docs/OWNER_LAUNCH_GUIDE.md) and [account integration review](docs/ACCOUNT_INTEGRATION_REVIEW.md) for dated evidence and outstanding work. The [PDF guide](output/pdf/LUMO_Owner_and_Launch_Guide.pdf) is generated from the editable owner guide. Earlier milestone documents preserve product history; their old counts and Supabase proposals are not the current architecture.
 

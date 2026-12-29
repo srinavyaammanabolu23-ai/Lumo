@@ -1,4 +1,56 @@
-# LUMO: Owner and launch guide
+# LUMO | Production handover
+
+For the owner | 29 December 2026 | Adult pilot
+
+Start here. These two pages replace the October deployment status. The remaining pages document the earlier staging review and the learning experience.
+
+## Where the application lives
+
+Open the live website: https://lumo-learn-in.onrender.com/
+
+Open the public GitHub source: https://github.com/srinavyaammanabolu23-ai/Lumo
+
+Manage the LUMO service on Render: https://dashboard.render.com/web/srv-dcps264ipgvc73bq4u7g
+
+Manage production Firebase: https://console.firebase.google.com/project/lumo-production-bb8a6/overview
+
+Render runs Next.js in Singapore. The browser connects directly to Firebase Authentication and Cloud Firestore. Production uses the default database in Mumbai. Keep development work in lumo-staging-1bb80. Never point a local test suite at production.
+
+## What was checked
+
+The public home, login and guest lesson returned HTTP 200. The preview dashboard returned 404. A signed-out request for a test record returned 403. All 208 local unit tests and five database rule tests passed. Production rules were published.
+
+Google and email links are enabled. Google displays the approved owner address on its consent screen. The website uses lumosupport01@gmail.com. Firebase requires its password provider for email links. LUMO offers no password form.
+
+## Before inviting learners
+
+Check the latest automated run. The first run failed eight desktop and mobile redirect checks. A follow-up commit addresses the missing Firebase configuration in guest builds and checks the selected roadmap after redirect.
+
+Review automated checks: https://github.com/srinavyaammanabolu23-ai/Lumo/actions
+
+# Moving to another computer
+
+## Keep control of your accounts
+
+1. Copy LUMO-transfer.zip to private storage. Open it on the new computer and check the source, package lock, documentation and Firebase rules. The archive excludes passwords, local environment files, user records and installed packages.
+
+2. Confirm access to GitHub, Render, Google, Firebase and the support mailbox on your new device. Set up two-step verification and keep recovery codes in a private password manager. No separate LUMO administrator password was issued.
+
+3. After verifying access, sign out of GitHub CLI and Firebase CLI on the old laptop. Sign out of browser profiles, Codex and cloud sync. Give the next user a separate Windows profile. Keep your backup before removing personal data.
+
+## Test a real account
+
+Use an adult test account. Visit Get Started, review the acknowledgement and sign in with Google. Save a nickname, complete a lesson and save a harmless note. Sign out. Sign in again and confirm the note and progress return. Repeat with an email link using a separate address. Confirm that neither account sees the other’s records.
+
+## Maintain the release
+
+Clone the GitHub repository into a new directory. Use Node from .nvmrc and npm 11. Run npm ci. Copy .env.example to .env.local for local settings only. Read the staging web configuration from Firebase project settings. Run npm run check and npm run build before pushing.
+
+Render deploys manually. Check GitHub Actions, select the reviewed commit in Render and verify login and the guest lesson after the build. Deploy Firestore rules separately with an explicit project ID. For rollback, restore the last working Render release and check rule compatibility separately.
+
+The free service can take time to wake up. Review email quotas, error alerts, support and deletion procedures, backup recovery and privacy terms before expansion. The age acknowledgement is self-reported. Keep accounts restricted to adults.
+
+# October 2026 archive | Staging review
 
 From concepts to confidence.
 
