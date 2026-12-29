@@ -1,0 +1,46 @@
+name: LUMO live site
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17,47 * * * *"
+
+permissions: {}
+
+jobs:
+  public-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check live pages and email callback privacy
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          const pages = [
+            ['/', 'From concepts'],
+            ['/login', 'Welcome back to LUMO'],
+            ['/login/email', 'Finish signing in'],
+            ['/guest/variables', 'Discover Variables in Python']
+          ];
+          async function check([path, title]) {
+            for (let attempt = 1; attempt <= 2; attempt++) {
+              try {
+                const res = await fetch('https://lumo-learn-in.onrender.com' + path, {
+                  redirect: 'error', signal: AbortSignal.timeout(90000)
+                });
+                if (res.status !== 200) throw Error('HTTP ' + res.status);
+                if (!(await res.text()).includes('<h1>' + title)) throw Error('Unexpected page');
+                if (res.headers.get('x-frame-options') !== 'DENY') throw Error('Missing frame protection');
+                if (path === '/login/email' && (!res.headers.get('cache-control')?.includes('no-store') ||
+                    res.headers.get('referrer-policy') !== 'no-referrer')) throw Error('Callback privacy headers missing');
+                console.log(path, 'OK');
+                return;
+              } catch (error) {
+                console.log(path, attempt, error.message);
+                if (attempt === 2) process.exitCode = 1;
+                else await new Promise(resolve => setTimeout(resolve, 15000));
+              }
+            }
+          }
+          await Promise.all(pages.map(check));
+          NODE
