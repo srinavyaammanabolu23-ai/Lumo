@@ -23,7 +23,10 @@ export function AccountGate({
     ? parseProfile(a.storage.getItem(profileKey))
     : null;
   useEffect(() => {
-    if (a.status === "signed-out")
+    if (
+      !process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ||
+      a.status === "signed-out"
+    )
       router.replace(accountEntryHref("/login", returnTo ?? pathname));
     else if (a.status === "ready" && !setup && !profile)
       router.replace(accountEntryHref("/onboarding", pathname));

@@ -55,7 +55,11 @@ test("languages and DevOps tools have distinct paths and honest roadmap availabi
           exact: false,
         })
         .click();
-      await expect(page).toHaveURL(/\/login$/);
+      await expect(page).toHaveURL(
+        (url) =>
+          url.pathname === "/login" &&
+          url.searchParams.get("next") === `/app/roadmap/${subject.slug}`,
+      );
       await expect(
         page.getByRole("heading", { name: "Welcome back to LUMO" }),
       ).toBeVisible();
