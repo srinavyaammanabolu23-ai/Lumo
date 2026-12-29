@@ -1,0 +1,272 @@
+html[data-theme="dark"] {
+  --paper: #101323;
+  --white: #1b2036;
+  --ink: #eef0ff;
+  --muted: #bbc4e1;
+  --purple: #b9a7ff;
+  --line: #46506c;
+  --lavender: #342e50;
+  --blue: #253950;
+  --pink: #482b45;
+  --peach: #463323;
+  --sage: #234239;
+}
+html[data-theme="dark"] body {
+  background-color: #101323;
+  background-image:
+    radial-gradient(ellipse at 10% 0, #30274480, transparent 45%),
+    radial-gradient(ellipse at 90% 40%, #1b354c66, transparent 55%);
+  color: var(--ink);
+}
+html[data-theme="dark"]
+  :is(h1, h2, h3, h4, strong, summary, legend, label, output) {
+  color: var(--ink);
+}
+html[data-theme="dark"]
+  :is(
+    p,
+    .ref-caption,
+    .fine-print,
+    .eyebrow,
+    .lead-small,
+    .feedback-line,
+    .ref-topic-row p,
+    .game-save-status,
+    .site-footer
+  ) {
+  color: var(--muted);
+}
+html[data-theme="dark"] :is(time, small, .ref-divider) {
+  color: var(--muted);
+}
+html[data-theme="dark"] :is(.ref-stat-grid span, .ref-progress-line > span) {
+  color: var(--muted);
+}
+html[data-theme="dark"] .site-header nav > a {
+  color: #c7baff;
+}
+html[data-theme="dark"] .ref-auth-button {
+  background: #252b44;
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"] :is(a, .text-link, .back-link, .text-button) {
+  color: #c7baff;
+}
+html[data-theme="dark"]
+  :is(
+    .ref-app-shell,
+    .ref-card,
+    .guided-content,
+    .guided-sidebar,
+    .platform-guide,
+    .curriculum-banner,
+    .topic-card,
+    .question-card,
+    .ref-note-editor,
+    .ref-preview-stat,
+    .learning-panel,
+    .game-library-card,
+    .ref-soft-note,
+    .concept-story,
+    .concept-takeaway,
+    .example-output,
+    .personal-notes,
+    .topic-badge-card,
+    .ref-choices label,
+    .choice,
+    .ref-revision-card,
+    .ref-test-setup,
+    .course-card,
+    .track-card,
+    .ref-feature-strip > div,
+    .ref-continue,
+    .ref-output,
+    .ref-test-review li,
+    .lesson-map li,
+    .ref-completion-page,
+    .ref-narrow,
+    .ref-account-card,
+    .ref-registration,
+    .ref-welcome,
+    .ref-list-line,
+    .range-choices button
+  ) {
+  background: #1b2036;
+  border-color: var(--line);
+  box-shadow: none;
+}
+html[data-theme="dark"] .game-concept-guide {
+  background: #20283e;
+  border-color: var(--line);
+}
+html[data-theme="dark"] .game-library-hero {
+  background: linear-gradient(120deg, #302744, #35263d, #20354b);
+  border-color: var(--line);
+}
+html[data-theme="dark"] :is(.ref-shell-menu, .ref-preview-banner) {
+  background: #20253d;
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme="dark"]
+  :is(
+    .game-color-violet,
+    .game-color-blue,
+    .game-color-pink,
+    .game-color-teal,
+    .game-color-orange,
+    .ref-stat-grid > div,
+    .concept-cards > div,
+    .ref-recommendations .ref-card
+  ) {
+  background: linear-gradient(140deg, #282440, #1b2a3b);
+  border-color: var(--line);
+}
+html[data-theme="dark"]
+  :is(
+    .ref-topic-row,
+    .ref-topic-row:nth-child(2n),
+    .ref-topic-row.unlocked,
+    .ref-note-row,
+    .guided-steps button,
+    .built-steps li,
+    .ref-note-card
+  ) {
+  background: #21263e;
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme="dark"] :is(button, input, textarea, select) {
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"]
+  :is(
+    input:not([type="radio"]):not([type="checkbox"]),
+    textarea,
+    select,
+    .ref-calculator output,
+    .ref-calculator-grid button
+  ) {
+  background: #141a2e;
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: #aab4d2;
+}
+html[data-theme="dark"] :is(.button, .ref-calculator-grid .equals) {
+  background: linear-gradient(135deg, #7656e9, #6041cb);
+  color: white;
+  border-color: #b6a5ee;
+}
+html[data-theme="dark"]
+  :is(.button-secondary, .ref-tabs > button, .ref-tabs > a) {
+  background: #252b44;
+  color: #d9d0ff;
+  border-color: var(--line);
+}
+html[data-theme="dark"]
+  :is(
+    .ref-tabs > [aria-current="page"],
+    .ref-shell-menu [aria-current="page"],
+    .guided-steps [aria-current="step"],
+    .ref-choices label.selected,
+    .choice.selected
+  ) {
+  background: #38305c;
+  color: #f2ebff;
+  border-color: #b6a1ff;
+}
+html[data-theme="dark"]
+  :is(
+    .ref-badge,
+    .badge-state,
+    .pill,
+    .step-index,
+    .ref-topic-number,
+    .ref-revision-number,
+    .badge-state.earned,
+    .topic-badge-card.is-earned .badge-state
+  ) {
+  background: #3a3458;
+  color: #e0d6ff;
+  border-color: #756294;
+}
+html[data-theme="dark"]
+  :is(.tone-violet, .tone-blue, .tone-pink, .tone-orange, .tone-teal) {
+  background: #302c47;
+  color: #ddd6ff;
+}
+html[data-theme="dark"] .success-celebration {
+  background: #163b31;
+  border-color: #4eac89;
+  color: #c3f9dc;
+}
+html[data-theme="dark"] .success-celebration :is(h2, h3, h4, p) {
+  color: #c3f9dc;
+}
+html[data-theme="dark"] .success-tick {
+  color: white;
+}
+html[data-theme="dark"] .ref-calendar-grid button {
+  background: transparent;
+  color: var(--ink);
+}
+html[data-theme="dark"] .ref-calendar-grid button[aria-pressed="true"] {
+  background: #7150dc;
+  color: white;
+}
+html[data-theme="dark"] .industry-signal-trigger {
+  background: #393158;
+  color: #ddd1ff;
+  border-color: #8973b7;
+}
+html[data-theme="dark"] .industry-popover {
+  background: #1b2036;
+  border-color: var(--line);
+}
+html[data-theme="dark"] .ref-phone .brand-reference {
+  background: #f2f5ff;
+  border-radius: 5px;
+}
+html[data-theme="dark"]
+  header:is(.ref-app-header, .ref-site-header, .application-lesson-header) {
+  background: linear-gradient(110deg, #f3edff, #fff1f7 52%, #eaf4ff);
+  border-color: #c8c4e3;
+}
+html[data-theme="dark"]
+  :is(.ref-site-header nav > a:not(.button), .application-lesson-header > a) {
+  color: #302064;
+}
+html[data-theme="dark"]
+  :is(.ref-app-header, .ref-site-header, .application-lesson-header)
+  :focus-visible {
+  outline-color: #6443be;
+}
+html[data-theme="dark"]
+  :is(
+    .ref-topic-row,
+    .ref-card,
+    .question-card,
+    .concept-story,
+    .concept-takeaway,
+    .personal-notes,
+    .guided-content,
+    .ref-settings-section,
+    .site-footer,
+    .application-progress-row
+  ) {
+  border-color: var(--line);
+}
+html[data-theme="dark"] .ref-two-actions {
+  flex-wrap: wrap;
+}
+html[data-theme="dark"]
+  :is(.ref-game-code, .lesson-code, .code-window, pre code) {
+  color: #e7ebff;
+}
+html[data-theme="dark"] :focus-visible {
+  outline-color: #d3baff;
+}

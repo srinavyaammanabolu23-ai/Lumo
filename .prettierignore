@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.next-account-test/
+out/
+coverage/
+test-results/
+playwright-report/
+verification-artifacts/
+package-lock.json
+next-env.d.ts
+docs/sources/
+*.tsbuildinfo

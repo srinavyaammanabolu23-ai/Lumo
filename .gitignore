@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.next-account-test/
+out/
+coverage/
+test-results/
+playwright-report/
+verification-artifacts/
+.env*
+!.env.example
+.vercel/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db

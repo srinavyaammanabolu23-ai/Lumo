@@ -1,0 +1,44 @@
+name: LUMO checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foundation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      LUMO_TEST_PYTHON: python3
+      LUMO_ENV: test
+      NEXT_PUBLIC_APP_ORIGIN: https://lumo-ci.example.test
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run rules:build
+      - run: git diff --exit-code -- firebase/firestore.rules src/modules/account/state-keys.json
+      - run: npm run check
+      - run: npm run build
+      - run: npm run test:smoke
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: npm run test:rules
+      - run: node scripts/test-accounts.mjs

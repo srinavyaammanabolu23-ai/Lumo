@@ -1,0 +1,556 @@
+/* A shared pastel surface language for controls, collections and planning. */
+:root {
+  --soft-panel: linear-gradient(120deg, #f0eaff, #fff0f6 60%, #eaf5ff);
+  --soft-control: #f6f2ff;
+  --soft-border: #c9bde8;
+  --soft-text: #372865;
+  --soft-track: #e8e1f4;
+}
+html[data-theme="dark"] {
+  --soft-panel: linear-gradient(120deg, #302744, #34283e 60%, #20364b);
+  --soft-control: #2b2946;
+  --soft-border: #82709f;
+  --soft-text: #eee7ff;
+  --soft-track: #3d3654;
+}
+html
+  body
+  :is(.ref-app-main, .guided-content, .ref-narrow, .ref-settings-section)
+  select,
+html[data-theme="dark"]
+  body
+  :is(.ref-app-main, .guided-content, .ref-narrow, .ref-settings-section)
+  select:not([multiple]) {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 42px 12px 16px;
+  margin: 0;
+  border: 1px solid var(--soft-border);
+  border-radius: 14px;
+  background-color: var(--soft-control);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' fill='none' stroke='%238774b9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+  color: var(--soft-text);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 3px 10px #63439208;
+}
+html body select option {
+  background: var(--soft-control);
+  color: var(--soft-text);
+}
+html body .application-selectors input[type="search"],
+html[data-theme="dark"] body .application-selectors input[type="search"],
+html body .application-task-form input:not([type="checkbox"]),
+html[data-theme="dark"]
+  body
+  .application-task-form
+  input:not([type="checkbox"]) {
+  background: var(--soft-control);
+  border: 1px solid var(--soft-border);
+  border-radius: 14px;
+  min-height: 48px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 16px;
+  color: var(--soft-text);
+}
+.application-selectors {
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid var(--soft-border);
+  background: var(--soft-panel);
+  align-items: start;
+  gap: 20px;
+}
+.application-selectors label {
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.application-selectors > div {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.collection-filter {
+  display: grid;
+  gap: 10px;
+  max-width: 380px;
+  margin-block: 22px;
+}
+html body :is(select, input[type="search"]):focus-visible {
+  outline: 3px solid #9374d5;
+  outline-offset: 3px;
+}
+html body select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+html body footer.site-footer {
+  padding: 24px 28px;
+  margin-top: 40px;
+  border: 1px solid #d3cbe9;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(110deg, #f3edff, #fff1f7 52%, #eaf4ff);
+  color: #493969;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+html body .site-footer .footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 10px;
+}
+html body .site-footer strong {
+  margin: 0;
+  color: #211b60;
+}
+html body .site-footer .footer-tagline {
+  display: inline;
+  color: #493969;
+}
+html body .site-footer > span:last-child {
+  margin: 0;
+  color: #493969;
+  max-width: none;
+  text-align: left;
+}
+.collection-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.collection-count {
+  background: var(--soft-control);
+  color: var(--soft-text);
+  border: 1px solid var(--soft-border);
+  border-radius: 30px;
+  padding: 10px 18px;
+  font-weight: 700;
+}
+.badge-shelf {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 32px 20px;
+  margin-block: 34px;
+}
+.badge-keepsake {
+  text-align: center;
+  padding: 10px 4px;
+  max-width: 260px;
+  justify-self: center;
+}
+.badge-keepsake h2 {
+  font-size: 1rem;
+  margin: 18px 0 8px;
+}
+.badge-keepsake > a {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.badge-keepsake p {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.badge-patch {
+  --patch-a: #e6d8ff;
+  --patch-b: #b7a0f1;
+  position: relative;
+  width: 98px;
+  height: 108px;
+  margin: 0 auto;
+  border-radius: 42% 42% 45% 45%;
+  background: linear-gradient(150deg, var(--patch-a), var(--patch-b));
+  border: 3px solid #ffffffa8;
+  outline: 1px solid var(--patch-b);
+  box-shadow:
+    0 8px 0 -3px var(--soft-track),
+    0 12px 24px #47256416;
+  display: grid;
+  place-items: center;
+  transform: rotate(-4deg);
+}
+.badge-teal .badge-patch {
+  --patch-a: #c8f4e5;
+  --patch-b: #77c8bf;
+  transform: rotate(4deg);
+}
+.badge-pink .badge-patch {
+  --patch-a: #ffe1ed;
+  --patch-b: #eea8ca;
+}
+.badge-orange .badge-patch {
+  --patch-a: #ffedcc;
+  --patch-b: #efc080;
+  transform: rotate(4deg);
+}
+html body .badge-patch .ref-icon {
+  width: 62px;
+  height: 62px;
+  border: 1px dashed #675187;
+  background: #ffffff68;
+  color: #42305e;
+  border-radius: 50%;
+}
+.badge-patch svg {
+  width: 32px;
+  height: 32px;
+}
+.patch-spark {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  color: #9c6cba;
+  font-size: 24px;
+}
+.patch-check {
+  position: absolute;
+  bottom: -7px;
+  right: 0;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  background: #306856;
+  color: white;
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--white);
+}
+.badge-empty {
+  text-align: center;
+  padding: 42px 24px;
+  background: var(--soft-panel);
+  border-radius: 24px;
+  margin-block: 28px;
+}
+.badge-empty h2 {
+  margin-top: 28px;
+}
+.collection-caption {
+  text-align: center;
+}
+html body .course-chart,
+html[data-theme="dark"] body .ref-card.course-chart {
+  background: var(--soft-panel);
+}
+.application-course-progress {
+  --bar-start: #b699ee;
+  --bar-end: #7563c9;
+  grid-template-columns: 140px minmax(70px, 1fr) 90px;
+  gap: 18px;
+  border-bottom-color: var(--soft-border);
+}
+.progress-teal {
+  --bar-start: #76d4c4;
+  --bar-end: #288b81;
+}
+.progress-blue {
+  --bar-start: #88bce9;
+  --bar-end: #526dc1;
+}
+.progress-pink {
+  --bar-start: #efa9cc;
+  --bar-end: #b45d9b;
+}
+.progress-orange {
+  --bar-start: #f2c28a;
+  --bar-end: #bf854c;
+}
+.application-course-progress > span {
+  font-size: 0.8rem;
+  color: var(--soft-text);
+  text-align: right;
+}
+.application-course-progress progress {
+  appearance: none;
+  border: 0;
+  height: 16px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--soft-track);
+}
+.application-course-progress progress::-webkit-progress-bar {
+  background: var(--soft-track);
+  border-radius: 12px;
+}
+.application-course-progress progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--bar-start), var(--bar-end));
+  border-radius: 12px;
+}
+.application-course-progress progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--bar-start), var(--bar-end));
+  border-radius: 12px;
+}
+.application-progress-row {
+  padding: 20px 0;
+}
+.application-progress-row p {
+  margin: 8px 0 0;
+  line-height: 1.7;
+}
+html body .planner-month,
+html body .application-task-form,
+html[data-theme="dark"] body .ref-card.planner-month,
+html[data-theme="dark"] body .ref-card.application-task-form {
+  background: var(--soft-panel);
+  border-color: var(--soft-border);
+}
+html body .application-calendar button {
+  background: var(--soft-control);
+  color: var(--soft-text);
+  border: 1px solid var(--soft-border);
+}
+html body .application-calendar button[aria-pressed="true"] {
+  background: #7655c7;
+  color: white;
+  border-color: #7655c7;
+  box-shadow: 0 0 0 3px var(--soft-track);
+}
+html
+  body
+  .application-calendar
+  button[data-completed="true"]:not([aria-pressed="true"]) {
+  border: 2px solid #4a9c89;
+}
+.planner-overview {
+  margin-block: 24px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+html body .planner-overview > section {
+  background: var(--soft-panel);
+  border: 1px solid var(--soft-border);
+  border-radius: 20px;
+  padding: 22px;
+}
+.planner-overview h2 {
+  margin-top: 0;
+}
+.planner-agenda {
+  padding: 0;
+  list-style: none;
+}
+.planner-agenda li {
+  border-bottom: 1px solid var(--soft-border);
+  padding: 14px 0;
+}
+.planner-agenda button {
+  text-align: left;
+  line-height: 1.6;
+}
+.planner-agenda time {
+  display: block;
+  font-size: 0.8rem;
+}
+.planner-overview .ref-tabs {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.planner-overview .ref-tabs button {
+  flex: 1 1 auto;
+  padding: 8px;
+  font-size: 0.8rem;
+}
+.planner-overview .ref-tabs button[aria-pressed="true"] {
+  background: var(--soft-control);
+  border-color: var(--soft-border);
+  box-shadow: inset 0 -3px #a58bd7;
+  color: var(--soft-text);
+}
+.learning-recap {
+  padding: 0;
+  list-style: none;
+}
+.learning-recap li {
+  margin-block: 16px;
+}
+.learning-recap small {
+  display: block;
+  margin-top: 4px;
+}
+.career-teaser {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 32px;
+  padding: 26px;
+  background: var(--soft-panel);
+  border: 1px solid var(--soft-border);
+  border-radius: 22px;
+}
+.career-teaser h2 {
+  margin: 0 0 8px;
+}
+.career-teaser p {
+  margin: 0;
+}
+.career-teaser > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.career-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-block: 28px;
+}
+.career-path {
+  background: var(--soft-panel);
+  border: 1px solid var(--soft-border);
+  border-radius: 22px;
+  padding: 24px;
+}
+.career-path h2 {
+  margin-top: 16px;
+  font-size: 1.3rem;
+}
+.career-path h3 {
+  font-size: 1rem;
+  margin: 20px 0 10px;
+}
+.career-path ul,
+.career-path ol {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+.career-path details {
+  margin-top: 20px;
+  border-top: 1px solid var(--soft-border);
+  padding-top: 14px;
+}
+.career-path summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.career-path .application-actions {
+  gap: 10px 18px;
+}
+.career-resources {
+  padding: 24px;
+  border-radius: 22px;
+  background: var(--soft-panel);
+  margin-top: 28px;
+}
+@media (max-width: 600px) {
+  .application-selectors {
+    padding: 16px;
+    gap: 18px;
+  }
+  .planner-overview,
+  .career-grid {
+    grid-template-columns: 1fr;
+  }
+  .career-teaser {
+    align-items: start;
+    flex-direction: column;
+  }
+  .application-course-progress {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .application-course-progress progress {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .application-course-progress > span {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  html body footer.site-footer {
+    padding: 20px;
+    gap: 12px;
+  }
+  .badge-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+  .badge-keepsake {
+    min-width: 0;
+  }
+  .badge-patch {
+    width: 82px;
+    height: 92px;
+  }
+}
+html body footer.site-footer {
+  display: flex;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+html body footer.site-footer .footer-links a {
+  color: #493969;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 0.92rem;
+}
+html body footer.site-footer .footer-status {
+  flex-basis: 100%;
+  color: #493969;
+}
+.information-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 28px;
+}
+.information-page h1 {
+  margin-top: 24px;
+}
+.information-intro {
+  color: var(--soft-text);
+  font-size: 1.1rem;
+}
+.information-sections {
+  display: grid;
+  gap: 18px;
+  margin: 28px 0;
+}
+.information-sections section {
+  padding: 24px;
+  border: 1px solid var(--soft-border);
+  border-radius: 20px;
+  background: var(--soft-panel);
+  color: var(--soft-text);
+}
+.information-sections h2 {
+  font-size: 1.2rem;
+  margin: 0 0 12px;
+}
+.information-sections p {
+  margin: 0;
+  line-height: 1.75;
+}
+.information-date {
+  font-size: 0.88rem;
+}
+@media (max-width: 600px) {
+  .information-page {
+    padding: 20px;
+    margin: 20px auto;
+  }
+  .information-sections section {
+    padding: 20px;
+  }
+}

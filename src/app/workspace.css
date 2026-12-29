@@ -1,0 +1,230 @@
+.application-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+}
+.programming-course-card {
+  position: relative;
+}
+.application-lesson-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px;
+}
+/* Keep the approved screen-map logo on one continuous pastel header surface. */
+:is(.ref-app-header, .ref-site-header, .application-lesson-header) {
+  background: linear-gradient(110deg, #f3edff, #fff1f7 52%, #eaf4ff);
+  isolation: isolate;
+}
+:is(.ref-app-header, .ref-site-header, .application-lesson-header)
+  .brand-reference {
+  background: transparent;
+  border-radius: 0;
+  mix-blend-mode: multiply;
+  filter: brightness(1.08);
+}
+.application-lesson-header {
+  padding-inline: 20px;
+  border: 1px solid #dce7fa;
+  border-radius: 12px;
+}
+.ref-two-actions {
+  flex-wrap: wrap;
+}
+.industry-signal {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  padding-bottom: 8px;
+}
+.industry-signal-trigger {
+  list-style: none;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ece8ff;
+  color: #3d2cad;
+  border: 1px solid #cec6f5;
+  font-size: 1.2rem;
+}
+.industry-popover {
+  display: block;
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: 280px;
+  max-width: calc(100vw - 90px);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 8px 24px #19115326;
+}
+.industry-popover[hidden] {
+  display: none;
+}
+.industry-popover-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.industry-popover-heading button {
+  font-size: 1.3rem;
+  padding: 4px 8px;
+}
+.industry-popover p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-block: 10px;
+}
+.course-area-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.course-area-tags .pill {
+  font-size: 0.72rem;
+  padding: 5px 8px;
+}
+.application-actions > a,
+.application-actions > button {
+  margin: 0;
+}
+.application-card-grid,
+.application-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-block: 20px;
+}
+.application-selectors label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.application-selectors select {
+  max-width: 100%;
+}
+.application-course-progress {
+  display: grid;
+  grid-template-columns: 140px minmax(80px, 1fr) 60px;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.application-course-progress progress {
+  width: 100%;
+}
+.application-progress-row {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.application-calendar {
+  max-width: 560px;
+  margin-inline: auto;
+  align-items: center;
+  justify-items: center;
+}
+.application-calendar button {
+  width: min(40px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+}
+.application-calendar .ref-activity-dot {
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 2px);
+}
+.application-task-form {
+  display: grid;
+  gap: 12px;
+  margin-block: 20px;
+}
+.application-inline-label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.application-inline-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+}
+.application-task-list {
+  list-style: none;
+  padding: 0;
+}
+.application-task-list li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.application-task-list label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.task-complete {
+  text-decoration: line-through;
+}
+.application-reminders {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  max-width: min(400px, calc(100vw - 40px));
+  max-height: 50vh;
+  overflow: auto;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #1814542b;
+  padding: 20px;
+}
+.application-reminders h2 {
+  font-size: 1.1rem;
+}
+.application-reminders ul {
+  padding-left: 20px;
+}
+.application-reminders li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block: 8px;
+}
+@media (max-width: 600px) {
+  .application-card-grid,
+  .application-selectors {
+    grid-template-columns: 1fr;
+  }
+  .application-course-progress {
+    grid-template-columns: 100px minmax(60px, 1fr) 45px;
+    gap: 8px;
+  }
+  .application-calendar button {
+    width: min(34px, 100%);
+  }
+  .application-calendar {
+    gap: 5px;
+  }
+}

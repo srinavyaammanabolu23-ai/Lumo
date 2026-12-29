@@ -1,0 +1,6 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "state", "fieldPath": "value", "indexes": [] }
+  ]
+}

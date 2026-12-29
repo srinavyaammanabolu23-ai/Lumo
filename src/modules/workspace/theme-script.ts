@@ -1,0 +1,1 @@
+export const themeBootstrap = `try{var t=localStorage.getItem("lumo.theme.v1");var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";document.documentElement.style.colorScheme=d?"dark":"light";}catch{document.documentElement.dataset.theme="light";}`;
